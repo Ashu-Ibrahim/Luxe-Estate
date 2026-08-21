@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --white: #ffffff;
+  --paper: #fdfaf8;
+  --cream: #faf6f2;
+  --ink: #201a19;
+  --charcoal: #1c1211;
+  --charcoal-soft: #2a1a19;
+  --maroon: #6e1423;
+  --maroon-deep: #4f0e19;
+  --maroon-soft: #8c2436;
+  --maroon-pale: #f0d9db;
+  --stone: #6e655f;
+  --stone-light: #a39a92;
+  --line: rgba(32, 26, 25, 0.1);
+  --line-dark: rgba(250, 246, 239, 0.12);
+}
+
+@theme inline {
+  --color-white: var(--white);
+  --color-paper: var(--paper);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-soft: var(--charcoal-soft);
+  --color-maroon: var(--maroon);
+  --color-maroon-deep: var(--maroon-deep);
+  --color-maroon-soft: var(--maroon-soft);
+  --color-maroon-pale: var(--maroon-pale);
+  --color-stone: var(--stone);
+  --color-stone-light: var(--stone-light);
+  --color-line: var(--line);
+  --color-line-dark: var(--line-dark);
+  --font-display: var(--font-fraunces);
+  --font-heading: var(--font-jakarta);
+  --font-body: var(--font-inter);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-body), sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Signature element: continuous property reel */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 50s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Cinematic slow zoom for hero, in lieu of video */
+@keyframes ken-burns {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.12) translate(-1%, -1%);
+  }
+}
+
+.ken-burns {
+  animation: ken-burns 18s ease-out forwards;
+}
+
+/* visible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--maroon-pale);
+  color: var(--maroon-deep);
+}
